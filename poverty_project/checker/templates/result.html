@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ t('result_title') }} — {{ data.family_name }}{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+
+  <!-- Result Header -->
+  <div class="result-hero">
+    <div class="result-avatar">👨‍👩‍👧‍👦</div>
+    <div>
+      <h2>{{ data.family_name }}</h2>
+      <p>📍 {{ data.location }} &nbsp;·&nbsp; 👥 {{ data.members }} {{ t('lbl_persons') }}</p>
+
+      <div class="badges-row">
+        <!-- Poverty Badge only (hunger risk removed) -->
+        {% if data.poverty_status == "Below Poverty Line" %}
+          <span class="badge badge-red">📉 {{ data.poverty_status }}</span>
+        {% elif data.poverty_status == "Middle Class" %}
+          <span class="badge badge-orange">📊 {{ data.poverty_status }}</span>
+        {% else %}
+          <span class="badge badge-green">📈 {{ data.poverty_status }}</span>
+        {% endif %}
+
+        <!-- Community Badge -->
+        <span class="badge badge-blue">🏷️ {{ data.community }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Grid (no hunger risk cell) -->
+  <div class="detail-grid">
+    <div class="detail-cell">
+      <div class="dc-label">{{ t('lbl_income_r') }}</div>
+      <div class="dc-value">₹{{ data.income }}</div>
+    </div>
+    <div class="detail-cell">
+      <div class="dc-label">{{ t('lbl_poverty') }}</div>
+      <div class="dc-value" style="font-size:.85rem;">{{ data.poverty_status }}</div>
+    </div>
+    <div class="detail-cell">
+      <div class="dc-label">{{ t('lbl_community_r') }}</div>
+      <div class="dc-value">{{ data.community }}</div>
+    </div>
+    <div class="detail-cell">
+      <div class="dc-label">{{ t('lbl_household') }}</div>
+      <div class="dc-value">{{ data.members }} {{ t('lbl_persons') }}</div>
+    </div>
+    <div class="detail-cell">
+      <div class="dc-label">{{ t('lbl_location_r') }}</div>
+      <div class="dc-value" style="font-size:.85rem;">{{ data.location }}</div>
+    </div>
+  </div>
+
+  <!-- Recommended Schemes -->
+  <div class="schemes-section">
+    <h2>{{ t('schemes_title') }}</h2>
+
+    <div class="scheme-cats">
+
+      <!-- Food Schemes -->
+      <div class="scheme-cat food">
+        <h3>{{ t('cat_food') }}</h3>
+        <ul>
+          {% if scheme_dict['Food'] %}
+            {% for item in scheme_dict['Food'] %}
+              <li>
+                <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                  {{ item.name }} <span class="ext-arrow">↗</span>
+                </a>
+              </li>
+            {% endfor %}
+          {% else %}
+            <li class="no-scheme">{{ t('no_scheme') }}</li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Education / Scholarship Schemes (community-based) -->
+      <div class="scheme-cat edu">
+        <h3>{{ t('cat_edu') }}</h3>
+        <p class="community-note">🏷️ {{ data.community }} community scholarships</p>
+        <ul>
+          {% if scheme_dict['Education'] %}
+            {% for item in scheme_dict['Education'] %}
+              <li>
+                <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                  {{ item.name }} <span class="ext-arrow">↗</span>
+                </a>
+              </li>
+            {% endfor %}
+          {% else %}
+            <li class="no-scheme">{{ t('no_scheme') }}</li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Employment Schemes -->
+      <div class="scheme-cat employ">
+        <h3>{{ t('cat_employ') }}</h3>
+        <ul>
+          {% if scheme_dict['Employment'] %}
+            {% for item in scheme_dict['Employment'] %}
+              <li>
+                <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                  {{ item.name }} <span class="ext-arrow">↗</span>
+                </a>
+              </li>
+            {% endfor %}
+          {% else %}
+            <li class="no-scheme">{{ t('no_scheme') }}</li>
+          {% endif %}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div style="margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="{{ url_for('add_family') }}" class="btn btn-primary">{{ t('btn_add_another') }}</a>
+    <a href="{{ url_for('reports') }}"    class="btn btn-green">{{ t('btn_view_all') }}</a>
+    <a href="{{ url_for('home') }}"       class="btn btn-outline">{{ t('btn_back_home') }}</a>
+  </div>
+
+</div>
+{% endblock %}

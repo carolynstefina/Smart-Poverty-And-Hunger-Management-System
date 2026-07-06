@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ t('add_title') }}{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h1>{{ t('add_title') }}</h1>
+    <p>{{ t('add_subtitle') }}</p>
+    <span class="accent-line"></span>
+  </div>
+
+  <div class="form-card">
+
+    <!-- Classification Rules Info Box -->
+    <div style="background:var(--saffron-bg);border:1px solid #FDDCBE;border-radius:10px;padding:1rem 1.25rem;margin-bottom:2rem;">
+      <p style="font-size:.85rem;color:#92400E;font-weight:600;margin-bottom:.4rem;">{{ t('rules_title') }}</p>
+      <ul style="font-size:.82rem;color:#78350F;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.3rem;">
+        <li>{{ t('rule1') }}</li>
+        <li>{{ t('rule2') }}</li>
+        <li>{{ t('rule3') }}</li>
+      </ul>
+    </div>
+
+    <form method="POST" action="{{ url_for('add_family') }}">
+      <div class="form-grid">
+
+        <!-- Family Name -->
+        <div class="form-group full">
+          <label for="family_name">{{ t('lbl_name') }} *</label>
+          <input type="text" id="family_name" name="family_name"
+                 placeholder="e.g. Rajan Family" required
+                 value="{{ request.form.get('family_name', '') }}"/>
+        </div>
+
+        <!-- Members -->
+        <div class="form-group">
+          <label for="members">{{ t('lbl_members') }} *</label>
+          <input type="number" id="members" name="members"
+                 placeholder="e.g. 4" min="1" max="30" required
+                 value="{{ request.form.get('members', '') }}"/>
+          <span class="form-hint">{{ t('hint_members') }}</span>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="location">{{ t('lbl_location') }} *</label>
+          <input type="text" id="location" name="location"
+                 placeholder="e.g. Madurai, Tamil Nadu" required
+                 value="{{ request.form.get('location', '') }}"/>
+        </div>
+
+        <!-- Monthly Income -->
+        <div class="form-group">
+          <label for="income">{{ t('lbl_income') }} *</label>
+          <input type="number" id="income" name="income"
+                 placeholder="e.g. 8500" min="0" step="100" required
+                 value="{{ request.form.get('income', '') }}"/>
+          <span class="form-hint">{{ t('hint_income') }}</span>
+        </div>
+
+        <!-- Community -->
+        <div class="form-group">
+          <label for="community">{{ t('lbl_community') }} *</label>
+          <select id="community" name="community" required>
+            <option value="" disabled selected>-- Select Community --</option>
+            {% for c in communities %}
+              <option value="{{ c }}" {{ 'selected' if request.form.get('community') == c }}>
+                {{ c }}
+              </option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">{{ t('hint_community') }}</span>
+        </div>
+
+      </div><!-- /form-grid -->
+
+      <div style="margin-top:2rem;display:flex;gap:1rem;align-items:center;">
+        <button type="submit" class="btn btn-primary">{{ t('btn_submit') }}</button>
+        <a href="{{ url_for('home') }}" class="btn btn-outline">{{ t('btn_cancel') }}</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

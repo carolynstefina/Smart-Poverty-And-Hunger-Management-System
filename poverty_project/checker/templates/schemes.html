@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sch_title') }}{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h1>{{ t('sch_title') }}</h1>
+    <p>{{ t('sch_subtitle') }}</p>
+    <span class="accent-line"></span>
+  </div>
+
+  <!-- Community Filter Bar -->
+  <div class="filter-bar" style="margin-bottom:2rem;">
+    <span>{{ t('sch_filter_label') }}</span>
+    {% for c in communities %}
+      <a href="{{ url_for('schemes') }}?community={{ c }}"
+         class="btn btn-sm {{ 'btn-primary' if selected_community == c else 'btn-outline' }}">
+        {{ c }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="schemes-page-grid">
+
+    <!-- Below Poverty Line -->
+    <div class="scheme-tier">
+      <div class="tier-header">
+        <span class="tier-tag bpl">Below Poverty Line</span>
+        <div>
+          <h2>{{ t('sch_bpl_title') }}</h2>
+          <p>{{ t('sch_bpl_desc') }}</p>
+        </div>
+      </div>
+      <div class="tier-cats">
+        {% for cat, items in all_schemes['Below Poverty Line'].items() %}
+        <div class="scheme-cat {{ 'food' if cat=='Food' else ('edu' if cat=='Education' else 'employ') }}">
+          <h3>{{ '🍱' if cat=='Food' else ('🎓' if cat=='Education' else '💼') }} {{ cat }}</h3>
+          {% if cat == 'Education' %}
+            <p class="community-note">🏷️ {{ selected_community }} scholarships</p>
+          {% endif %}
+          <ul>
+            {% if items %}
+              {% for item in items %}
+                <li>
+                  <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                    {{ item.name }} <span class="ext-arrow">↗</span>
+                  </a>
+                </li>
+              {% endfor %}
+            {% else %}
+              <li class="no-scheme">{{ t('not_eligible') }}</li>
+            {% endif %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Middle Class -->
+    <div class="scheme-tier">
+      <div class="tier-header">
+        <span class="tier-tag mid">Middle Class</span>
+        <div>
+          <h2>{{ t('sch_mid_title') }}</h2>
+          <p>{{ t('sch_mid_desc') }}</p>
+        </div>
+      </div>
+      <div class="tier-cats">
+        {% for cat, items in all_schemes['Middle Class'].items() %}
+        <div class="scheme-cat {{ 'food' if cat=='Food' else ('edu' if cat=='Education' else 'employ') }}">
+          <h3>{{ '🍱' if cat=='Food' else ('🎓' if cat=='Education' else '💼') }} {{ cat }}</h3>
+          {% if cat == 'Education' %}
+            <p class="community-note">🏷️ {{ selected_community }} scholarships</p>
+          {% endif %}
+          <ul>
+            {% if items %}
+              {% for item in items %}
+                <li>
+                  <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                    {{ item.name }} <span class="ext-arrow">↗</span>
+                  </a>
+                </li>
+              {% endfor %}
+            {% else %}
+              <li class="no-scheme">{{ t('not_eligible') }}</li>
+            {% endif %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Above Poverty Line -->
+    <div class="scheme-tier">
+      <div class="tier-header">
+        <span class="tier-tag apl">Above Poverty Line</span>
+        <div>
+          <h2>{{ t('sch_apl_title') }}</h2>
+          <p>{{ t('sch_apl_desc') }}</p>
+        </div>
+      </div>
+      <div class="tier-cats">
+        {% for cat, items in all_schemes['Above Poverty Line'].items() %}
+        <div class="scheme-cat {{ 'food' if cat=='Food' else ('edu' if cat=='Education' else 'employ') }}">
+          <h3>{{ '🍱' if cat=='Food' else ('🎓' if cat=='Education' else '💼') }} {{ cat }}</h3>
+          {% if cat == 'Education' %}
+            <p class="community-note">🏷️ {{ selected_community }} scholarships</p>
+          {% endif %}
+          <ul>
+            {% if items %}
+              {% for item in items %}
+                <li>
+                  <a href="{{ item.link }}" target="_blank" rel="noopener" class="scheme-link">
+                    {{ item.name }} <span class="ext-arrow">↗</span>
+                  </a>
+                </li>
+              {% endfor %}
+            {% else %}
+              <li class="no-scheme">{{ t('not_eligible') }}</li>
+            {% endif %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="{{ url_for('add_family') }}" class="btn btn-primary">{{ t('sch_cta') }}</a>
+  </div>
+
+</div>
+{% endblock %}

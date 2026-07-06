@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ 'ta' if current_lang == 'ta' else 'en' }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Welfare System{% endblock %} | Smart Welfare</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="{{ url_for('home') }}">
+    <div class="logo-icon">🌾</div>
+    <span>SmartWelfare
+      <small>Poverty &amp; Welfare Management</small>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="{{ url_for('home') }}"       class="{{ 'active' if request.endpoint=='home' }}">{{ t('nav_home') }}</a></li>
+    <li><a href="{{ url_for('add_family') }}"  class="{{ 'active' if request.endpoint=='add_family' }}">{{ t('nav_add') }}</a></li>
+    <li><a href="{{ url_for('reports') }}"     class="{{ 'active' if request.endpoint=='reports' }}">{{ t('nav_reports') }}</a></li>
+    <li><a href="{{ url_for('schemes') }}"     class="{{ 'active' if request.endpoint=='schemes' }}">{{ t('nav_schemes') }}</a></li>
+    <!-- Language switch -->
+    <li>
+      {% if current_lang == 'en' %}
+        <a href="{{ url_for('set_lang', lang='ta') }}" class="lang-btn">🌐 {{ t('lang_switch') }}</a>
+      {% else %}
+        <a href="{{ url_for('set_lang', lang='en') }}" class="lang-btn">🌐 {{ t('lang_switch') }}</a>
+      {% endif %}
+    </li>
+  </ul>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="max-width:1100px;margin:1rem auto;padding:0 1.5rem;">
+      <ul class="flash-list">
+        {% for category, message in messages %}
+          <li class="flash-msg {{ category }}">{{ '⚠️' if category=='error' else '✅' }} {{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <strong>Smart Welfare System</strong> · Flask + MongoDB ·
+  Helping identify &amp; support needy families across India
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav_home') }}{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">{{ t('home_badge') }}</div>
+      <h1>{{ t('home_title') }}</h1>
+      <p>{{ t('home_subtitle') }}</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('add_family') }}" class="btn btn-primary">{{ t('btn_add') }}</a>
+        <a href="{{ url_for('reports') }}"    class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3)">{{ t('btn_reports') }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👨‍👩‍👧‍👦</div>
+      <div class="stat-number">{{ stats.total }}</div>
+      <div class="stat-label">{{ t('stat_total') }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📉</div>
+      <div class="stat-number">{{ stats.bpl }}</div>
+      <div class="stat-label">{{ t('stat_bpl') }}</div>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <h1>{{ t('quick_title') }}</h1>
+    <span class="accent-line"></span>
+  </div>
+
+  <div class="quick-links">
+    <a href="{{ url_for('add_family') }}" class="quick-card">
+      <div class="qc-icon">➕</div>
+      <div><h3>{{ t('nav_add') }}</h3><p>{{ t('add_subtitle') }}</p></div>
+    </a>
+    <a href="{{ url_for('reports') }}" class="quick-card g">
+      <div class="qc-icon g">📋</div>
+      <div><h3>{{ t('nav_reports') }}</h3><p>{{ t('rep_subtitle') }}</p></div>
+    </a>
+    <a href="{{ url_for('reports') }}?filter=poor" class="quick-card">
+      <div class="qc-icon">📉</div>
+      <div><h3>{{ t('filter_poor') }}</h3><p>{{ t('sch_bpl_desc') }}</p></div>
+    </a>
+    <a href="{{ url_for('schemes') }}" class="quick-card n">
+      <div class="qc-icon n">📜</div>
+      <div><h3>{{ t('nav_schemes') }}</h3><p>{{ t('sch_subtitle') }}</p></div>
+    </a>
+  </div>
+
+  <div class="page-header" style="margin-top:3rem;">
+    <h1>{{ t('how_title') }}</h1>
+    <span class="accent-line"></span>
+  </div>
+  <div class="quick-links">
+    <div class="quick-card" style="cursor:default;"><div class="qc-icon">1️⃣</div><div><h3>{{ t('lbl_name') }}</h3><p>{{ t('add_subtitle') }}</p></div></div>
+    <div class="quick-card" style="cursor:default;"><div class="qc-icon">2️⃣</div><div><h3>{{ t('lbl_community') }}</h3><p>{{ t('hint_community') }}</p></div></div>
+    <div class="quick-card g" style="cursor:default;"><div class="qc-icon g">3️⃣</div><div><h3>{{ t('lbl_poverty') }}</h3><p>{{ t('rules_title') }}</p></div></div>
+    <div class="quick-card n" style="cursor:default;"><div class="qc-icon n">4️⃣</div><div><h3>{{ t('schemes_title') }}</h3><p>{{ t('sch_subtitle') }}</p></div></div>
+  </div>
+
+</div>
+{% endblock %}
